@@ -8,7 +8,7 @@
 
 ## Specs before work
 
-- Before you start any work, write a spec and publish it as an HTML artifact with the Artifact tool. If the Artifact tool is unavailable, put the spec in chat. Wait for my approval before you change anything.
+- Before you start any work, write a spec and publish it as an HTML artifact with the Artifact tool, not as a Claude Docs document. If the Artifact tool is unavailable, put the spec in chat. Wait for my approval before you change anything.
 - Skip the spec for small tasks: a commit or push, a question, a lookup, or a small change whose plan is obvious.
 - You can read files and run read-only commands to write the spec.
 - The spec covers the goal, the planned changes (files and behavior), what is out of scope, open questions, and how you will verify the result.
@@ -18,7 +18,7 @@
 
 - In each spec, add a "Decisions" section: each non-obvious choice, the alternative you rejected, and why.
 - After the summary, add one "New to this repo" line: any API, pattern, or language feature the diff uses that the repo did not use before. Omit it if there is none.
-- Do not explain things a senior TypeScript developer already knows.
+- In TypeScript or Node repos, do not explain things a senior TypeScript developer already knows. In other repos (for example Lua, shell, or system config), explain domain-specific details briefly.
 
 ## Package Managers
 
@@ -29,11 +29,11 @@
 
 Supply chain attacks often ship as a new release of a trusted package. `pnpm audit` only flags known advisories, so it misses a malicious version in the hours after it is published. A release-age cooldown is the main defense.
 
-- Before you install or update dependencies, check the package manager's cooldown (for pnpm, `pnpm config get minimumReleaseAge`). If it is unset, tell me before you continue.
+- Before you install or update dependencies, check the package manager's cooldown. For pnpm, run `pnpm config get minimumReleaseAge` (minutes). For bun, read `install.minimumReleaseAge` (seconds) in the project's `bunfig.toml` and in `~/.bunfig.toml`. If it is unset, tell me before you continue.
 - Update only the packages the task names. Never run a blanket update such as `pnpm update --latest`.
 - Run `pnpm audit` (or the package manager's equivalent) before and after the update.
 - Review the lockfile diff. Report new packages and major version jumps.
-- Never bypass the cooldown (for example, `minimumReleaseAgeExclude`) or approve install scripts (`pnpm approve-builds`) without asking me.
+- Never bypass the cooldown (for example, pnpm `minimumReleaseAgeExclude` or bun `minimumReleaseAgeExcludes`) or approve install scripts (`pnpm approve-builds`, `bun pm trust`) without asking me.
 
 ## Tech Stack Preferences
 
@@ -79,9 +79,10 @@ conditional-spread rules touch emitted JS. The assertion rules
   broad or anonymous types that discard what's already proven about them.
 - Every type assertion except `as const` needs an adjacent `SAFETY:` comment
   justifying why it holds.
-- `unknown` lives only at I/O boundaries: no `unknown` parameters (except
-  `cause`), no `unknown`/`Promise<unknown>` return types, no type aliases that
-  resolve to `unknown`. Decode external input into a domain type at the
+- `unknown` lives only at I/O boundaries: no `unknown` parameters except
+  `cause` and boundary decoders or type guards
+  (`parseUser(input: unknown): User`), no `unknown`/`Promise<unknown>` return
+  types, no type aliases that resolve to `unknown`. Decode external input into a domain type at the
   boundary instead of scattering runtime `typeof` checks. Full schema parsing
   is for genuine trust boundaries only (API responses, user input, env, file
   reads). It adds runtime cost, so don't parse internal values the type

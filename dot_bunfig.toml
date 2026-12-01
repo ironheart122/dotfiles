@@ -1,0 +1,3 @@
+[install]
+# Skip package versions published less than one day ago (supply chain cooldown, same as pnpm).
+minimumReleaseAge = 86400

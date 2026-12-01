@@ -11,6 +11,7 @@
 !/README.md
 !/install.sh
 !/dot_zshrc
+!/dot_bunfig.toml
 
 # Managed trees (install.sh symlinks their entries into $HOME)
 !/dot_config/

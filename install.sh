@@ -2,6 +2,7 @@
 # Symlink repo-managed dotfiles into place. Idempotent; safe to rerun.
 #
 #   dot_zshrc                -> ~/.zshrc
+#   dot_bunfig.toml          -> ~/.bunfig.toml
 #   dot_config/<entry>        -> ~/.config/<entry>          (whole dirs/files)
 #   dot_codex/config.toml     -> ~/.codex/config.toml
 #   dot_claude/skills/<skill> -> ~/.claude/skills/<skill>   (per-skill, so
@@ -38,6 +39,7 @@ git -C "$REPO" submodule update --init --recursive
 mkdir -p "$HOME/.config" "$HOME/.claude/skills" "$HOME/.codex"
 
 link "$REPO/dot_zshrc" "$HOME/.zshrc"
+link "$REPO/dot_bunfig.toml" "$HOME/.bunfig.toml"
 link "$REPO/dot_codex/config.toml" "$HOME/.codex/config.toml"
 
 for entry in "$REPO"/dot_config/*; do
