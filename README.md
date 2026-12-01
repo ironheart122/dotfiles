@@ -36,14 +36,15 @@ edit the repository. The file `dot_claude/settings.json` is the only exception.
 
 ### Monitors and workspaces
 
-The desktop uses two monitors. All workspaces are persistent.
+The desktop uses two monitors: DELL (`DP-1`, right) and LG (`DP-2`, left).
+The Omarchy per-monitor workspaces apply. Each monitor has its own
+workspaces 1 to 10.
 
-- The right monitor (DELL, `DP-1`) shows workspaces 1 to 7. Use these
-  workspaces for code and deep work.
-- The left monitor (LG, `DP-2`) shows workspaces 8 to 14. Use these
-  workspaces for documents and the browser.
-- `SUPER + F1` to `SUPER + F4` go to workspaces 11 to 14. The Omarchy
-  defaults bind only workspaces 1 to 10.
+- `SUPER + 1` to `SUPER + 0` go to a workspace on the focused monitor.
+- The bar on each monitor shows only the workspaces of that monitor.
+- Do not add workspace rules or bindings for fixed workspace numbers. The
+  Omarchy file `default/hypr/monitor-workspaces.lua` assigns the workspace
+  IDs again when a monitor is added or removed.
 
 ## Omarchy 4.x (quattro)
 
@@ -63,9 +64,8 @@ contains only Lua files, with two exceptions:
 The directory `dot_config/omarchy/plugins/` contains the bar plugins.
 
 - **Forked plugins.** The command `omarchy plugin clone` makes a local copy of
-  a plugin. Package updates do not change this copy. The forked plugin
-  `ironheart122.workspaces` shows the workspaces of each monitor. It also
-  shows which workspaces have windows and which workspace has focus.
+  a plugin. Package updates do not change this copy. No forked plugins are
+  in use now.
 - **Third-party plugins.** Each third-party plugin is a git submodule at a
   fixed commit. The plugin `omaplug`
   ([fross100/omaplug](https://github.com/fross100/omaplug)) is a plugin
